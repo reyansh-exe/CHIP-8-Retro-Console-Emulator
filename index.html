@@ -6,11 +6,34 @@
         <link rel="stylesheet" href="style.css" />
     </head>
     <body>
-        <div class="console">
-            <h1>CHIP-8 RETRO CONSOLE</h1>
-            <canvas id="screen" width="64" height="32"></canvas>
+        <div class="tui-app">
+            <fieldset class="pane top-bar">
+                <legend>system</legend>
+                <span>chip-8 // 64x32 // 4kb ram</span>
+                <label class="file-btn">
+                load .ch8 rom
+                <input type="file" id="rom-input" accept=".ch8,. rom" hidden>
+                </label>
+            </fieldset>
+
+            <div class="main-grid">
+                <fieldset class="pane sidebar">
+                    <legend>control</legend>
+                    <button id="btn-step">step</button>
+                    <button id="btn-reset">reset</button>
+                    <div class="meta">
+                        <div>pc: <span id="reg-pc">0x200</span></div>
+                        <div>i: <span id="reg-i">0x000</span></div>
+                    </div>
+                </fieldset>
+
+      <fieldset class="pane viewport">
+        <legend>display</legend>
+        <canvas id="screen" width="64" height="32"></canvas>    
+       </fieldset>
+             <div>
         </div>
-        <script scr="chip8.js"></script>
+        <script src="chip8.js"></script>
         <script src="main.js"></script>
     </body>
 </html>
