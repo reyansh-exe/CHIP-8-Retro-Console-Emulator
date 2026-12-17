@@ -1,4 +1,4 @@
-const canvas= document.getEementById('screen');
+const canvas= document.getElementById('screen');
 const ctx = canvas.getContext('2d');
 const chip8 = new Chip8();
 
